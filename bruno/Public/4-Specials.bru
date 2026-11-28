@@ -1,0 +1,27 @@
+meta {
+  name: Today's specials
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/specials
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("lists specials (200)", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("no sold-out specials", function () {
+    res.body.data.forEach(function (dish) {
+      expect(dish.status).to.not.equal("sold_out");
+    });
+  });
+}

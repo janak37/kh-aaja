@@ -1,0 +1,30 @@
+meta {
+  name: Shops (Thamel, momo)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/shops?area=Thamel&category=momo
+  body: none
+  auth: none
+}
+
+params:query {
+  area: Thamel
+  category: momo
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("only Thamel momo shops", function () {
+    expect(res.status).to.equal(200);
+    res.body.data.forEach(function (shop) {
+      expect(shop.area).to.equal("Thamel");
+      expect(shop.category).to.equal("momo");
+    });
+  });
+}
