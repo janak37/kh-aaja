@@ -1,0 +1,28 @@
+meta {
+  name: All available
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/owner/board/all-available
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("every dish available (200)", function () {
+    expect(res.status).to.equal(200);
+    res.body.data.dishes.forEach(function (d) {
+      expect(d.status).to.equal("available");
+    });
+  });
+}

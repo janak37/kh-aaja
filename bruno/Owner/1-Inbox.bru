@@ -1,0 +1,35 @@
+meta {
+  name: Inbox
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/owner/reservations
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  // Remember two new reservations: one to confirm and collect, one to decline.
+  if (res.status === 200) {
+    var waiting = res.body.data.filter(function (r) { return r.status === "pending"; });
+    if (waiting[0]) { bru.setEnvVar("reservationId", waiting[0].id); }
+    if (waiting[1]) { bru.setEnvVar("declineId", waiting[1].id); }
+  }
+}
+
+tests {
+  test("shows my inbox (200)", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.data).to.be.an("array");
+  });
+}

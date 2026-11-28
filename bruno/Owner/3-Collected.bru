@@ -1,0 +1,26 @@
+meta {
+  name: Mark collected
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/owner/reservations/{{reservationId}}/collected
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("collected (200)", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.status).to.equal("collected");
+  });
+}

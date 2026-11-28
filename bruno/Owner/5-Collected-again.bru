@@ -1,0 +1,25 @@
+meta {
+  name: Mark collected again (refused)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/owner/reservations/{{declineId}}/collected
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("a declined reservation can't be collected (409)", function () {
+    expect(res.status).to.equal(409);
+  });
+}
