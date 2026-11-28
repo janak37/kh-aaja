@@ -165,6 +165,11 @@ class ShopBoard
         return $this->save($item, ['price' => $price]);
     }
 
+    public function setSpecialNote(Item $item, ?string $note): DailyStatus
+    {
+        return $this->save($item, ['special_note' => $note]);
+    }
+
     /**
      * Star or unstar a dish as today's special.
      *
