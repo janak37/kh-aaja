@@ -1,0 +1,43 @@
+meta {
+  name: Reserve a dish
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/shops/{{shopSlug}}/reservations
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "item_id": {{itemId}},
+    "name": "Sita Rai",
+    "phone": "9841234567",
+    "quantity": 2,
+    "note": "I will pick up at 1 pm",
+    "consent": true
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setEnvVar("reservationToken", res.body.data.token);
+  }
+}
+
+tests {
+  test("creates the reservation (201)", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.data.status).to.equal("pending");
+  });
+
+  test("never shows the phone number", function () {
+    expect(res.body.data.customer_phone).to.be.undefined;
+  });
+}

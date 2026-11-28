@@ -1,0 +1,26 @@
+meta {
+  name: Shops
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/shops
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("lists shops (200)", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("is paginated", function () {
+    expect(res.body.meta.total).to.be.a("number");
+    expect(res.body.data).to.be.an("array");
+  });
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Shop board
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/shops/{{shopSlug}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+script:post-response {
+  // Remember the first dish that can be reserved, for the Reserve request.
+  if (res.status === 200) {
+    var dish = res.body.board.menu.find(function (d) { return d.can_reserve; });
+    if (dish) {
+      bru.setEnvVar("itemId", dish.id);
+    }
+  }
+}
+
+tests {
+  test("shows the board (200)", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.slug).to.equal(bru.getEnvVar("shopSlug"));
+  });
+
+  test("has today's menu", function () {
+    expect(res.body.board.menu).to.be.an("array").that.is.not.empty;
+  });
+}

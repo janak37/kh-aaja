@@ -1,0 +1,22 @@
+meta {
+  name: Reservation status
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/reservations/{{reservationToken}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+tests {
+  test("shows the status (200)", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.data.token).to.equal(bru.getEnvVar("reservationToken"));
+  });
+}
